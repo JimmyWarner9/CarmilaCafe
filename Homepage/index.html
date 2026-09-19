@@ -1,161 +1,335 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Carmila Cafe: a warm neighbourhood cafe with thoughtful coffee, fresh baking and simple food.">
-<title>Carmila Cafe</title>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<title>Carmila — Coffee &amp; Kitchen</title>
+<link rel="icon" href="../images/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../Design/styles.css">
 </head>
 <body>
-<!-- reusable picture illustrations -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="cup" viewBox="0 0 200 150"><ellipse cx="100" cy="138" rx="72" ry="8" fill="var(--line)"/><path d="M52 62h96v32a48 42 0 0 1-96 0z" fill="var(--accent)"/><path d="M148 72h12a15 15 0 0 1 0 30h-16" fill="none" stroke="var(--accent)" stroke-width="8"/><rect x="50" y="56" width="100" height="12" rx="6" fill="var(--dark)"/><path d="M80 46c-8-10 8-14 0-26M104 46c-8-10 8-14 0-26M128 46c-8-10 8-14 0-26" fill="none" stroke="var(--muted)" stroke-width="4" stroke-linecap="round"/></symbol>
-<symbol id="flat" viewBox="0 0 200 150"><circle cx="100" cy="75" r="62" fill="var(--dark)"/><circle cx="100" cy="75" r="52" fill="var(--accent)"/><circle cx="100" cy="75" r="38" fill="var(--bg)"/><path d="M100 48c20 14 20 40 0 54-20-14-20-40 0-54z" fill="var(--accent)"/><path d="M100 56v40" stroke="var(--bg)" stroke-width="3"/></symbol>
-<symbol id="bun" viewBox="0 0 200 150"><ellipse cx="100" cy="132" rx="66" ry="8" fill="var(--line)"/><circle cx="100" cy="72" r="58" fill="var(--accent)"/><g fill="none" stroke="var(--dark)" stroke-width="5" opacity=".5" stroke-linecap="round"><circle cx="100" cy="72" r="42"/><circle cx="100" cy="72" r="26"/><circle cx="100" cy="72" r="10"/></g></symbol>
-<symbol id="croissant" viewBox="0 0 200 150"><path d="M22 104C40 30 160 30 178 104c-20 12-36 4-48-8-8 12-52 12-60 0-12 12-28 20-48 8z" fill="var(--accent)"/><path d="M62 58l14 38M100 46v50M138 58l-14 38" stroke="var(--dark)" stroke-width="4" opacity=".45" stroke-linecap="round"/></symbol>
-<symbol id="toast" viewBox="0 0 200 150"><rect x="36" y="22" width="128" height="104" rx="34" fill="var(--accent)"/><rect x="48" y="34" width="104" height="80" rx="24" fill="var(--bg)"/><circle cx="80" cy="60" r="7" fill="var(--green)"/><circle cx="112" cy="52" r="6" fill="var(--green)"/><circle cx="128" cy="82" r="7" fill="var(--green)"/><circle cx="90" cy="90" r="6" fill="var(--green)"/><path d="M62 74c14 8 30-4 44 6" stroke="var(--accent)" stroke-width="5" fill="none" stroke-linecap="round"/></symbol>
-<symbol id="bowl" viewBox="0 0 200 150"><path d="M26 66h148a74 64 0 0 1-148 0z" fill="var(--green)"/><circle cx="70" cy="58" r="20" fill="var(--accent)"/><circle cx="70" cy="58" r="9" fill="var(--dark)"/><circle cx="114" cy="54" r="18" fill="var(--bg)" stroke="var(--line)" stroke-width="3"/><circle cx="114" cy="54" r="8" fill="var(--accent)"/><path d="M140 62c6-20 24-22 30-18-2 16-14 22-30 18z" fill="var(--green)"/></symbol>
-<symbol id="shop" viewBox="0 0 200 150"><rect x="24" y="56" width="152" height="82" fill="var(--dark)"/><rect x="40" y="76" width="70" height="46" rx="4" fill="var(--surface)"/><rect x="128" y="76" width="32" height="62" rx="4" fill="var(--accent)"/><path d="M16 56l12-34h144l12 34z" fill="var(--accent)"/><path d="M52 22l-6 34M92 22l-2 34M132 22l2 34M172 22l6 34" stroke="var(--bg)" stroke-width="10"/><use href="#cup" x="52" y="86" width="34" height="26"/></symbol>
-<symbol id="iced" viewBox="0 0 200 150"><ellipse cx="100" cy="140" rx="46" ry="6" fill="var(--line)"/><path d="M62 40h76l-10 96H72z" fill="var(--bg)" stroke="var(--dark)" stroke-width="4"/><path d="M67 76h66l-6 56H73z" fill="var(--accent)"/><rect x="78" y="88" width="20" height="20" rx="4" fill="var(--bg)" opacity=".7"/><rect x="104" y="100" width="18" height="18" rx="4" fill="var(--bg)" opacity=".7"/><path d="M112 40l14-32" stroke="var(--green)" stroke-width="7" stroke-linecap="round"/></symbol>
-<symbol id="matcha" viewBox="0 0 200 150"><circle cx="100" cy="75" r="62" fill="var(--dark)"/><circle cx="100" cy="75" r="52" fill="var(--green)"/><circle cx="100" cy="75" r="38" fill="var(--bg)" opacity=".85"/><path d="M100 50c22 12 22 38 0 50-22-12-22-38 0-50z" fill="var(--green)"/><path d="M100 56v38M100 68l12-8M100 80l-12-8" stroke="var(--bg)" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
-<symbol id="cookie" viewBox="0 0 200 150"><ellipse cx="100" cy="132" rx="66" ry="8" fill="var(--line)"/><circle cx="100" cy="72" r="56" fill="var(--accent)"/><g fill="var(--dark)"><circle cx="76" cy="54" r="7"/><circle cx="118" cy="48" r="6"/><circle cx="130" cy="86" r="7"/><circle cx="90" cy="90" r="6"/><circle cx="66" cy="80" r="5"/><circle cx="108" cy="70" r="5"/></g></symbol>
-<symbol id="rice" viewBox="0 0 200 150"><ellipse cx="100" cy="122" rx="82" ry="18" fill="var(--line)"/><ellipse cx="100" cy="112" rx="72" ry="16" fill="var(--bg)" stroke="var(--dark)" stroke-width="3"/><path d="M56 108a44 40 0 0 1 88 0z" fill="var(--bg)" stroke="var(--dark)" stroke-width="3"/><rect x="104" y="76" width="34" height="18" rx="6" fill="var(--accent)" transform="rotate(-14 121 85)"/><rect x="118" y="92" width="30" height="14" rx="6" fill="var(--accent)"/><circle cx="66" cy="102" r="7" fill="var(--green)"/><circle cx="84" cy="106" r="7" fill="var(--green)"/><path d="M86 72c4-10 12-10 16 0" stroke="var(--muted)" stroke-width="3" fill="none"/></symbol>
-<symbol id="soda" viewBox="0 0 200 150"><ellipse cx="100" cy="140" rx="46" ry="6" fill="var(--line)"/><path d="M62 40h76l-10 96H72z" fill="var(--bg)" stroke="var(--dark)" stroke-width="4"/><path d="M66 62h68l-5 70H71z" fill="var(--green)" opacity=".55"/><circle cx="138" cy="44" r="18" fill="var(--green)"/><circle cx="138" cy="44" r="10" fill="var(--bg)" opacity=".7"/><path d="M86 30l-6-24" stroke="var(--dark)" stroke-width="6" stroke-linecap="round"/></symbol>
-<symbol id="mango" viewBox="0 0 200 150"><ellipse cx="100" cy="140" rx="46" ry="6" fill="var(--line)"/><path d="M62 40h76l-10 96H72z" fill="var(--bg)" stroke="var(--dark)" stroke-width="4"/><path d="M66 62h68l-5 70H71z" fill="var(--accent)"/><path d="M128 40a20 20 0 0 1 24 0z" fill="var(--accent)"/><circle cx="90" cy="96" r="6" fill="var(--bg)" opacity=".6"/><circle cx="112" cy="110" r="5" fill="var(--bg)" opacity=".6"/><path d="M86 30l-6-24" stroke="var(--dark)" stroke-width="6" stroke-linecap="round"/></symbol>
-<symbol id="water" viewBox="0 0 200 150"><rect x="82" y="6" width="36" height="16" rx="4" fill="var(--dark)"/><path d="M88 22h24l16 30v80a8 8 0 0 1-8 8H80a8 8 0 0 1-8-8V52z" fill="var(--bg)" stroke="var(--dark)" stroke-width="4"/><path d="M76 84h48v46H76z" fill="var(--green)" opacity=".4"/><path d="M76 66h48" stroke="var(--dark)" stroke-width="3"/></symbol>
-<symbol id="brownie" viewBox="0 0 200 150"><ellipse cx="100" cy="132" rx="70" ry="8" fill="var(--line)"/><rect x="42" y="36" width="116" height="86" rx="14" fill="var(--dark)"/><rect x="42" y="36" width="116" height="24" rx="12" fill="var(--accent)" opacity=".85"/><g fill="var(--bg)" opacity=".35"><rect x="58" y="76" width="22" height="16" rx="4"/><rect x="92" y="88" width="24" height="16" rx="4"/><rect x="124" y="72" width="20" height="16" rx="4"/></g></symbol>
-</svg>
-<a class="skip-link" href="#main-content">Skip to content</a>
+
+<!-- ============ HEADER ============ -->
 <header class="site-header">
- <div class="nav-wrap">
-  <a class="brand" href="#home" aria-label="Carmila Cafe home"><span class="brand-mark" aria-hidden="true">C</span><span><strong>Carmila</strong><small>Cafe</small></span></a>
-  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="menu-toggle-lines" aria-hidden="true"></span><span class="sr-only">Open menu</span></button>
-  <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation">
-   <a href="#home">Home</a><a href="#menu">Menu</a><a href="#story">Our story</a><a class="cta" href="#visit">Visit</a>
-  </nav>
- </div>
+  <div class="wrap header-inner">
+    <a href="#top" class="brand">
+      <img src="../images/carmila-logo.png" alt="Carmila" class="brand-mark">
+      <span class="brand-name">Carmila</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main">
+      <a href="#story">Our story</a>
+      <a href="#menu">Menu</a>
+      <a href="#visit">Visit</a>
+    </nav>
+
+    <a href="#visit" class="btn btn-ghost">Find us</a>
+
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </header>
 
-<main id="main-content">
- <section class="hero" id="home">
-  <div class="container hero-grid">
-   <div>
-    <p class="eyebrow">Your everyday corner</p>
-    <h1>Morning rituals,<br><em>made to linger.</em></h1>
-    <p class="hero-text">Settle into a warm corner with carefully sourced coffee, freshly baked treats and food made for sharing.</p>
-    <div class="hero-actions"><a class="button button-primary" href="#menu">Explore the menu</a><a class="button button-secondary" href="#visit">Find us ↗</a></div>
-    <div class="hero-proof"><div><strong>8:00</strong><span>Daily opening</span></div><div><strong>12+</strong><span>House favourites</span></div><div><strong>100%</strong><span>Made with care</span></div></div>
-   </div>
-   <figure class="frame" style="margin:0">
-    <span class="pic"><svg viewBox="0 0 400 300" role="img" aria-label="Coffee cup and cardamom bun on a table"><circle cx="300" cy="80" r="46" fill="var(--accent)" opacity=".35"/><rect x="0" y="230" width="400" height="70" fill="var(--line)"/><use href="#cup" x="30" y="60" width="260" height="195"/><use href="#bun" x="220" y="140" width="170" height="128"/></svg></span>
-    <figcaption class="caption"><span>Today at Carmila</span><strong>Good coffee, good company.</strong></figcaption>
-   </figure>
-  </div>
- </section>
-
- <section class="intro container">
-  <div><p class="eyebrow">Our promise</p><h2>Good things take a little time.</h2></div>
-  <p>We believe a cafe should feel like a deep breath. Every cup is prepared with attention, every plate is made from ingredients we trust, and every visit is an invitation to stay awhile.</p>
- </section>
-
-<section class="container gallery"><div class="gal-grid"><figure class="frame" style="margin:0"><span class="pic"><svg viewBox="0 0 200 150" role="img" aria-label="Latte"><use href="#cup"/></svg></span></figure><figure class="frame" style="margin:0"><span class="pic"><svg viewBox="0 0 200 150" role="img" aria-label="Croissant"><use href="#croissant"/></svg></span></figure><figure class="frame" style="margin:0"><span class="pic"><svg viewBox="0 0 200 150" role="img" aria-label="Iced coffee"><use href="#iced"/></svg></span></figure><figure class="frame" style="margin:0"><span class="pic"><svg viewBox="0 0 200 150" role="img" aria-label="Market bowl"><use href="#bowl"/></svg></span></figure></div></section>
-
- <section class="menu-section" id="menu">
-  <div class="container">
-   <div class="section-heading"><div><p class="eyebrow">The menu</p><h2>Something for every kind of morning.</h2></div><p>From the first pour to the last crumb, our favourites are designed to be shared, savoured and returned to.</p></div>
-   <div class="menu-tabs" id="menu-tabs" role="group" aria-label="Filter menu"></div>
-   <div class="menu-grid" id="menu-grid" aria-live="polite"><p class="menu-note">Loading menu...</p></div>
-   <p class="menu-note">Ask our team about plant-based milk, seasonal specials and today's bakery selection.</p>
-  </div>
- </section>
-
- <section id="story">
-  <div class="container story-grid">
-   <figure class="frame" style="margin:0"><span class="pic"><svg viewBox="0 0 200 150" role="img" aria-label="Carmila storefront"><use href="#shop"/></svg></span><figcaption class="caption"><span>Est. <strong>2021</strong></span><span>Our little corner</span></figcaption></figure>
-   <div class="story-copy">
-    <p class="eyebrow">Our story</p><h2>A cafe shaped by the neighbourhood.</h2>
-    <p>Carmila began with a simple idea: make a place where the coffee is excellent, the welcome is genuine and the pace feels like your own.</p>
-    <p>We build our menu around the seasons and our relationships with local growers, bakers and makers. The result is a little ritual worth returning to.</p>
-    <div class="signature">— Muhammad Hakimi, Founder</div>
-   </div>
-  </div>
- </section>
-
- <section class="visit-section" id="visit">
-  <div class="container visit-grid">
-   <div>
-    <p class="eyebrow">Visit us</p><h2>Come say hello.</h2>
-    <p style="opacity:.85">We are here for slow starts, bright afternoons and everything in between.</p>
-    <div class="visit-details">
-     <div><span class="detail-icon" aria-hidden="true">↗</span><div><strong>Find Carmila</strong><p>[Your address]<br>[Area / campus]</p></div></div>
-     <div><span class="detail-icon" aria-hidden="true">◷</span><div><strong>Opening hours</strong><p>Monday to Friday: 8am to 5pm<br>Saturday and Sunday: 9am to 4pm</p></div></div>
-     <div><span class="detail-icon" aria-hidden="true">@</span><div><strong>Get in touch</strong><p>hello@carmilacafe.com<br>[Phone number]</p></div></div>
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Ipoh, Perak</p>
+      <h1>Slow mornings,<br>well-made coffee.</h1>
+      <p class="hero-lede">Carmila is a small coffee &amp; kitchen counter serving honest brews and simple plates, made fresh from a short daily menu.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn btn-primary">See the menu</a>
+        <a href="#visit" class="btn btn-text">Get directions →</a>
+      </div>
     </div>
-   </div>
-   <div class="form-card">
-    <h3>Send us a note</h3>
-    <form id="visit-form">
-     <label for="name">Name</label><input id="name" type="text" placeholder="Your name" required>
-     <label for="email">Email</label><input id="email" type="email" placeholder="you@example.com" required>
-     <label for="message">Message</label><textarea id="message" rows="4" placeholder="What can we help with?" required></textarea>
-     <button class="button button-primary" type="submit">Send message ↗</button>
-     <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-    </form>
-   </div>
+    <div class="hero-media">
+      <img src="../images/hero.jpg" alt="Coffee and a bun on a wooden table at Carmila">
+    </div>
   </div>
- </section>
-</main>
+</section>
 
+<!-- ============ STORY ============ -->
+<section class="story" id="story">
+  <div class="wrap story-inner">
+    <div class="story-media">
+      <img src="../images/story.jpg" alt="Inside Carmila's cafe">
+    </div>
+    <div class="story-copy">
+      <p class="eyebrow">Our story</p>
+      <h2>A small counter, run with care.</h2>
+      <p>Carmila started with one idea: coffee doesn't need to be complicated to be good. We keep our beans local where we can, bake in small batches, and change the kitchen menu with what's fresh that week.</p>
+      <p>Come for the coffee. Stay for the quiet corner by the window.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">On the menu</p>
+      <h2>What we're serving</h2>
+    </div>
+
+    <div class="menu-group">
+      <h3 class="menu-group-title">Mains</h3>
+      <div class="menu-grid">
+
+        <article class="menu-card">
+          <img src="../images/menu/campus-chicken-rice.jpg" alt="Campus chicken rice">
+          <div class="menu-card-body">
+            <div class="menu-card-row">
+              <h4>Campus Chicken Rice</h4>
+              <span class="price">RM 12</span>
+            </div>
+            <p>Poached chicken, fragrant rice, house chilli.</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <img src="../images/menu/whipped-ricotta-toast.jpg" alt="Whipped ricotta toast">
+          <div class="menu-card-body">
+            <div class="menu-card-row">
+              <h4>Whipped Ricotta Toast</h4>
+              <span class="price">RM 15</span>
+            </div>
+            <p>Sourdough, whipped ricotta, honey, chilli flakes.</p>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <img src="../images/menu/green-market-bowl.jpg" alt="Green market bowl">
+          <div class="menu-card-body">
+            <div class="menu-card-row">
+              <h4>Green Market Bowl</h4>
+              <span class="price">RM 16</span>
+            </div>
+            <p>Seasonal greens, grains, soft egg, herb dressing.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="menu-group">
+      <h3 class="menu-group-title">Coffee</h3>
+      <div class="menu-grid menu-grid--drinks">
+
+        <article class="menu-card menu-card--drink">
+          <img src="../images/menu/carmila-latte.jpg" alt="Carmila latte">
+          <div class="menu-card-body">
+            <div class="menu-card-row">
+              <h4>Carmila Latte</h4>
+              <span class="price">RM 11</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card menu-card--drink">
+          <img src="../images/menu/flat-white.jpg" alt="Flat white">
+          <div class="menu-card-body">
+            <div class="menu-card-row">
+              <h4>Flat White</h4>
+              <span class="price">RM 11</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card menu-card--drink">
+          <img src="../images/menu/iced-mocha.jpg" alt="Iced mocha">
+          <div class="menu-card-body">
+            <div class="menu-card-row">
+              <h4>Iced Mocha</h4>
+              <span class="price">RM 13</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="menu-group">
+      <h3 class="menu-group-title">Cold &amp; light</h3>
+      <div class="menu-grid menu-grid--drinks">
+
+        <article class="menu-card menu-card--drink">
+          <img src="../images/menu/fresh-lime-soda.jpg" alt="Fresh lime soda">
+          <div class="menu-card-body">
+            <div class="menu-card-row">
+              <h4>Fresh Lime Soda</h4>
+              <span class="price">RM 9</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card menu-card--drink">
+         <img src="../images/menu/mango-cooler.jpg" alt="Mango cooler">
+          <div class="menu-card-body">
+            <div class="menu-card-row">
+              <h4>Mango Cooler</h4>
+              <span class="price">RM 10</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card menu-card--drink">
+          <img src="../images/menu/bottled-water.jpg" alt="Bottled water">
+          <div class="menu-card-body">
+            <div class="menu-card-row">
+              <h4>Bottled Water</h4>
+              <span class="price">RM 5</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <div class="menu-group">
+      <h3 class="menu-group-title">Bakes</h3>
+      <div class="menu-grid menu-grid--drinks">
+
+        <article class="menu-card menu-card--drink">
+          <img src="../images/menu/cardamom-bun.jpg" alt="Cardamom bun">
+          <div class="menu-card-body">
+            <div class="menu-card-row">
+              <h4>Cardamom Bun</h4>
+              <span class="price">RM 8</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card menu-card--drink">
+          <img src="../images/menu/almond-croissant.jpg" alt="Almond croissant">
+          <div class="menu-card-body">
+            <div class="menu-card-row">
+              <h4>Almond Croissant</h4>
+              <span class="price">RM 9</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card menu-card--drink">
+          <img src="../images/menu/chocolate-brownie.jpg" alt="Chocolate brownie">
+          <div class="menu-card-body">
+            <div class="menu-card-row">
+              <h4>Chocolate Brownie</h4>
+              <span class="price">RM 9</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+  </div>
+
+<!-- ============ ORDER ============ -->
+<section class="order" id="order">
+  <div class="wrap order-inner">
+    <div>
+      <p class="eyebrow">Place an order</p>
+      <h2>Order ahead.</h2>
+      <p class="order-lede">Give us your name and number and we'll have it ready — pay and pick up in store.</p>
+    </div>
+    <div class="order-card">
+      <form id="order-form">
+        <label for="fullname">Full name</label>
+        <input id="fullname" name="fullname" type="text" placeholder="Your full name" required>
+       
+        label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="your.email@example.com" required>
+        
+        <label for="phone">Phone number</label>
+        <input id="phone" name="phone" type="tel" placeholder="e.g. 012-345 6789" required>
+
+        <label for="order-notes">What would you like?</label>
+        <textarea id="order-notes" name="notes" rows="3" placeholder="e.g. 2x Carmila Latte, 1x Cardamom Bun" required></textarea>
+
+        <button class="button button-primary" type="submit">Place order</button>
+        <p class="order-status" id="order-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISIT / CONTACT ============ -->
+<section class="visit" id="visit">
+  <div class="wrap visit-inner">
+    <div>
+      <p class="eyebrow">Visit</p>
+      <h2>Come find us.</h2>
+      <dl class="visit-details">
+        <div>
+          <dt>Address</dt>
+          <dd>12 Jalan Sultan Idris Shah, 30000 Ipoh, Perak</dd>
+        </div>
+        <div>
+          <dt>Hours</dt>
+          <dd>Tue–Sun, 8am – 6pm. Closed Mondays.</dd>
+        </div>
+        <div>
+          <dt>Phone</dt>
+          <dd><a href="tel:+60512345678">05-123 4567</a></dd>
+        </div>
+      </dl>
+    </div>
+    <div class="visit-map">
+      <iframe
+        title="Map to Carmila"
+        src="https://www.google.com/maps?q=Ipoh+Perak&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+
+</section>
+
+<!-- ============ FOOTER ============ -->
 <footer class="site-footer">
- <div class="container footer-inner">
-  <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">C</span><span><strong>Carmila</strong><small>Cafe</small></span></a>
-  <p>Coffee, baking and a warm place to land.</p>
-  <div class="footer-links"><a href="#menu">Menu</a><a href="#story">Story</a><a href="#visit">Visit</a></div>
-  <p>© <span id="year"></span> Carmila Cafe</p>
- </div>
+  <div class="wrap footer-inner">
+    <a href="#top" class="brand brand--footer">
+     <img src="../images/carmila-logo.png" alt="Carmila" class="brand-mark">
+      <span class="brand-name">Carmila</span>
+    </a>
+
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="#story">Our story</a>
+      <a href="#menu">Menu</a>
+      <a href="#visit">Visit</a>
+    </nav>
+
+    <div class="footer-social">
+      <a href="#" aria-label="Instagram">Instagram</a>
+      <a href="#" aria-label="Facebook">Facebook</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© <span id="year"></span> Carmila Coffee &amp; Kitchen. All rights reserved.</p>
+  </div>
 </footer>
 
 <script>
-var nav=document.getElementById('primary-navigation'),tg=document.querySelector('.menu-toggle');
-tg.addEventListener('click',function(){var o=nav.classList.toggle('open');tg.setAttribute('aria-expanded',o)});
-nav.addEventListener('click',function(){nav.classList.remove('open');tg.setAttribute('aria-expanded',false)});
-var API='/api/menu';
-var FALLBACK=[
-{name:'Campus Chicken Rice',category:'Food',description:'Tender chicken over fragrant rice with cucumber.',price:12.5},
-{name:'Whipped Ricotta Toast',category:'Food',description:'Honey, lemon, pistachio and fresh thyme on sourdough.',price:8.5},
-{name:'Green Market Bowl',category:'Food',description:'Seasonal greens, grains, avocado and a bright dressing.',price:10},
-{name:'Carmila Latte',category:'Drinks',description:'Velvety espresso, steamed milk and a hint of vanilla.',price:4.8},
-{name:'Flat White',category:'Drinks',description:'A balanced double shot with a soft, glossy finish.',price:4.5},
-{name:'Iced Mocha',category:'Drinks',description:'Chilled espresso, chocolate and milk over ice.',price:5.2},
-{name:'Fresh Lime Soda',category:'Beverages',description:'Sparkling soda with fresh lime.',price:3.5},
-{name:'Mango Cooler',category:'Beverages',description:'Sweet mango blended with ice.',price:4.2},
-{name:'Bottled Water',category:'Beverages',description:'Cold mineral water.',price:2},
-{name:'Cardamom Bun',category:'Desserts',description:'Warm spice, browned butter and a tender crumb.',price:3.9},
-{name:'Almond Croissant',category:'Desserts',description:'Flaky pastry filled with toasted almond cream.',price:4.2},
-{name:'Chocolate Brownie',category:'Desserts',description:'Fudgy, rich and chocolatey.',price:3.5}];
-var KIND={Food:'Food',Drinks:'Drink',Beverages:'Beverage',Desserts:'Dessert'};
-var TINT={Food:'tint-bites',Drinks:'tint-coffee',Beverages:'tint-coffee',Desserts:'tint-bakery'};
-var ICONS=[['chicken rice','rice'],['ricotta','toast'],['bowl','bowl'],['flat white','flat'],['latte','cup'],['mocha','iced'],['lime','soda'],['mango','mango'],['water','water'],['bun','bun'],['croissant','croissant'],['brownie','brownie'],['cookie','cookie']];
-var DEFAULT_ICON={Food:'bowl',Drinks:'cup',Beverages:'soda',Desserts:'cookie'};
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function iconFor(i){var n=String(i.name).toLowerCase();for(var k=0;k<ICONS.length;k++){if(n.indexOf(ICONS[k][0])>-1)return ICONS[k][1]}return DEFAULT_ICON[i.category]||'cup'}
-function card(i){return '<article class="menu-card" data-category="'+esc(i.category)+'"><div class="frame"><span class="pic '+(TINT[i.category]||'')+'"><svg viewBox="0 0 200 150" role="img" aria-label="'+esc(i.name)+'"><use href="#'+iconFor(i)+'"/></svg></span><div class="menu-card-body"><div><span class="kind">'+esc(KIND[i.category]||i.category)+'</span><h3>'+esc(i.name)+'</h3><p>'+esc(i.description)+'</p></div><span class="price">RM '+Number(i.price).toFixed(2)+'</span></div></div></article>'}
-function showMenu(items){
- document.getElementById('menu-grid').innerHTML=items.map(card).join('');
- var cats=['All'],box=document.getElementById('menu-tabs');
- items.forEach(function(i){if(cats.indexOf(i.category)<0)cats.push(i.category)});
- box.innerHTML=cats.map(function(c,k){return '<button class="menu-tab'+(k?'':' is-active')+'" type="button" data-filter="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
- box.querySelectorAll('.menu-tab').forEach(function(b){b.addEventListener('click',function(){
-  box.querySelectorAll('.menu-tab').forEach(function(x){x.classList.toggle('is-active',x===b)});
-  var f=b.dataset.filter;document.querySelectorAll('.menu-card').forEach(function(c){c.hidden=f!=='All'&&c.dataset.category!==f})})})}
-fetch(API).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
- .then(function(d){if(!d.items||!d.items.length)throw new Error('empty');showMenu(d.items)})
- .catch(function(e){console.warn('Menu API unavailable, showing saved menu.',e);showMenu(FALLBACK)});
-document.getElementById('visit-form').addEventListener('submit',function(e){e.preventDefault();
- document.getElementById('form-status').textContent='Thanks! Your note is ready. (Connect this form to your email service to receive messages.)';this.reset()});
-document.getElementById('year').textContent=new Date().getFullYear();
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const toggle = document.querySelector('.nav-toggle');
+  const nav = document.querySelector('.main-nav');
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      const open = document.body.classList.toggle('nav-open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+    nav.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => document.body.classList.remove('nav-open'))
+    );
+  }
 </script>
+
 </body>
 </html>
