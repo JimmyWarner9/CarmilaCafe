@@ -1,0 +1,55 @@
+import { useState } from 'react';
+import './Header.css';
+
+const navItems = [
+  { label: 'Home', href: '#home' },
+  { label: 'Menu', href: '#menu' },
+  { label: 'Order/Cart', href: '#order' },
+  { label: 'About', href: '#about' },
+  { label: 'Location/Contact', href: '#contact' },
+];
+
+const Header = () => {
+  const [open, setOpen] = useState(false);
+
+  const toggle = () => setOpen((prev) => !prev);
+  const close = () => setOpen(false);
+
+  return (
+    <header className="site-header" id="site-header">
+      <div className="container nav-wrap">
+        <a className="brand" href="#home" aria-label="Camilla Cafe home">
+          <span className="brand-mark" aria-hidden="true">C</span>
+          <span className="brand-name">
+            <strong>Camilla</strong>
+            <small>Cafe</small>
+          </span>
+        </a>
+        <button
+          type="button"
+          className="menu-toggle"
+          aria-expanded={open}
+          aria-controls="primary-navigation"
+          onClick={toggle}
+        >
+          <span className="menu-toggle-lines" aria-hidden="true" />
+          <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
+        </button>
+        <nav
+          id="primary-navigation"
+          className="primary-nav"
+          aria-label="Primary navigation"
+          data-open={open}
+        >
+          {navItems.map((item) => (
+            <a key={item.href} href={item.href} onClick={close}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+  );
+};
+
+export default Header;

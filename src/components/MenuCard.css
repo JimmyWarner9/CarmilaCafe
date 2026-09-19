@@ -1,0 +1,75 @@
+.menu-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid rgba(90, 46, 23, 0.12);
+  border-radius: var(--radius-card);
+  background: var(--white);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.menu-card:hover,
+.menu-card:focus-within {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-premium);
+}
+
+.menu-card-top {
+  padding: var(--space-sm) var(--space-md);
+  background: linear-gradient(135deg, var(--green-800), var(--green-900));
+}
+
+.menu-category {
+  display: inline-block;
+  color: var(--gold-500);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.menu-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: var(--space-md);
+  gap: var(--space-md);
+}
+
+.menu-name {
+  color: var(--charcoal-900);
+}
+
+.menu-description {
+  margin: 0;
+  color: rgba(28, 28, 28, 0.68);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.menu-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-top: auto;
+}
+
+.menu-price {
+  font-family: Playfair Display, Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--bronze-600);
+}
+
+@media (max-width: 760px) {
+  .menu-card-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .menu-price {
+    text-align: center;
+  }
+}

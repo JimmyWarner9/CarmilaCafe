@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Camilla Cafe is a warm neighborhood cafe serving thoughtful coffee, fresh baking, and simple food.">
+  <title>Camilla Cafe</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#home" aria-label="Camilla Cafe home">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span class="brand-name"><strong>Camilla</strong><small>Cafe</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="menu-toggle-lines" aria-hidden="true"></span>
+        <span class="sr-only">Open menu</span>
+      </button>
+      <nav class="primary-nav" id="primary-navigation" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#story">Our story</a>
+        <a href="#visit">Visit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="home">
+      <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">A quieter kind of cafe</p>
+          <h1>Morning rituals,<br><em>made to linger.</em></h1>
+          <p class="hero-text">Settle into a warm corner with carefully sourced coffee, freshly baked treats, and food made for sharing.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#menu">Explore the menu</a>
+            <a class="button button-secondary" href="#visit">Find us <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-proof">
+            <div><strong>8:00</strong><span>Daily opening</span></div>
+            <div><strong>12+</strong><span>House favorites</span></div>
+            <div><strong>100%</strong><span>Made with care</span></div>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Camilla Cafe coffee and pastry illustration">
+          <div class="art-window">
+            <div class="art-sun" aria-hidden="true"></div>
+            <div class="art-table" aria-hidden="true"></div>
+            <div class="cup" aria-hidden="true">
+              <span class="cup-handle"></span>
+              <span class="cup-saucer"></span>
+              <span class="steam steam-one"></span>
+              <span class="steam steam-two"></span>
+              <span class="steam steam-three"></span>
+            </div>
+            <div class="pastry" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="art-leaf leaf-one" aria-hidden="true"></div>
+            <div class="art-leaf leaf-two" aria-hidden="true"></div>
+          </div>
+          <div class="art-caption"><span>Today at Camilla</span><strong>Good coffee, good company.</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro container reveal">
+      <div class="intro-rule" aria-hidden="true"></div>
+      <div>
+        <p class="eyebrow">Our promise</p>
+        <h2>Good things take a little time.</h2>
+      </div>
+      <p>We believe a cafe should feel like a deep breath. Every cup is prepared with attention, every plate is made from ingredients we trust, and every visit is an invitation to stay awhile.</p>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow">The menu</p>
+            <h2>Something for every kind of morning.</h2>
+          </div>
+          <p>From the first pour to the last crumb, our favorites are designed to be shared, savored, and returned to.</p>
+        </div>
+        <div class="menu-tabs reveal" role="tablist" aria-label="Filter menu">
+          <button class="menu-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+          <button class="menu-tab" type="button" role="tab" aria-selected="false" data-filter="coffee">Coffee</button>
+          <button class="menu-tab" type="button" role="tab" aria-selected="false" data-filter="bakery">Bakery</button>
+          <button class="menu-tab" type="button" role="tab" aria-selected="false" data-filter="bites">Bites</button>
+        </div>
+        <div class="menu-grid">
+          <article class="menu-card reveal" data-category="coffee">
+            <div class="menu-card-top coffee-top"><span>House pour</span></div>
+            <div class="menu-card-body">
+              <div><h3>Camilla Latte</h3><p>Velvety espresso, steamed milk, and a hint of vanilla.</p></div>
+              <span class="price">4.80</span>
+            </div>
+          </article>
+          <article class="menu-card reveal" data-category="coffee">
+            <div class="menu-card-top espresso-top"><span>Slow extracted</span></div>
+            <div class="menu-card-body">
+              <div><h3>Flat White</h3><p>A balanced double shot with a soft, glossy finish.</p></div>
+              <span class="price">4.50</span>
+            </div>
+          </article>
+          <article class="menu-card reveal" data-category="bakery">
+            <div class="menu-card-top pastry-top"><span>Baked daily</span></div>
+            <div class="menu-card-body">
+              <div><h3>Cardamom Bun</h3><p>Warm spice, browned butter, and a tender crumb.</p></div>
+              <span class="price">3.90</span>
+            </div>
+          </article>
+          <article class="menu-card reveal" data-category="bakery">
+            <div class="menu-card-top croissant-top"><span>Butter layered</span></div>
+            <div class="menu-card-body">
+              <div><h3>Almond Croissant</h3><p>Flaky pastry filled with toasted almond cream.</p></div>
+              <span class="price">4.20</span>
+            </div>
+          </article>
+          <article class="menu-card reveal" data-category="bites">
+            <div class="menu-card-top toast-top"><span>On sourdough</span></div>
+            <div class="menu-card-body">
+              <div><h3>Whipped Ricotta Toast</h3><p>Honey, lemon, pistachio, and fresh thyme.</p></div>
+              <span class="price">8.50</span>
+            </div>
+          </article>
+          <article class="menu-card reveal" data-category="bites">
+            <div class="menu-card-top bowl-top"><span>Made to order</span></div>
+            <div class="menu-card-body">
+              <div><h3>Green Market Bowl</h3><p>Seasonal greens, grains, avocado, and a bright dressing.</p></div>
+              <span class="price">10.00</span>
+            </div>
+          </article>
+        </div>
+        <p class="menu-note">Ask our team about plant-based milk, seasonal specials, and today's bakery selection.</p>
+      </div>
+    </section>
+
+    <section class="story-section" id="story">
+      <div class="container story-grid">
+        <div class="story-visual reveal" aria-hidden="true">
+          <div class="story-frame">
+            <div class="story-initials">C</div>
+            <div class="story-ring"></div>
+            <div class="story-line line-one"></div>
+            <div class="story-line line-two"></div>
+            <div class="story-line line-three"></div>
+          </div>
+          <div class="story-badge">Est.<br><strong>2021</strong></div>
+        </div>
+        <div class="story-copy reveal">
+          <p class="eyebrow">Our story</p>
+          <h2>A cafe shaped by the neighborhood.</h2>
+          <p>Camilla began with a simple idea: make a place where the coffee is excellent, the welcome is genuine, and the pace feels like your own.</p>
+          <p>We build our menu around the seasons and our relationships with local growers, bakers, and makers. The result is a little ritual worth returning to.</p>
+          <div class="signature"><span>— The Camilla team</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit-section" id="visit">
+      <div class="container visit-grid">
+        <div class="visit-copy reveal">
+          <p class="eyebrow">Visit us</p>
+          <h2>Come say hello.</h2>
+          <p>We are here for slow starts, bright afternoons, and everything in between.</p>
+          <div class="visit-details">
+            <div><span class="detail-icon" aria-hidden="true">↗</span><div><strong>Find Camilla</strong><p>128 Willow Lane<br>Old Market District</p></div></div>
+            <div><span class="detail-icon" aria-hidden="true">◷</span><div><strong>Opening hours</strong><p>Monday — Friday: 8am — 5pm<br>Saturday — Sunday: 9am — 4pm</p></div></div>
+            <div><span class="detail-icon" aria-hidden="true">@</span><div><strong>Get in touch</strong><p>hello@carmilacafe.com<br>+1 (555) 014-2846</p></div></div>
+          </div>
+        </div>
+        <div class="visit-form-wrap reveal">
+          <div class="form-heading"><div><p class="eyebrow">Say hello</p><h3>Send us a note</h3></div><span aria-hidden="true">✦</span></div>
+          <form class="visit-form" id="visit-form">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" required>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" required>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="What can we help with?" required></textarea>
+            <button class="button button-primary form-button" type="submit">Send message <span aria-hidden="true">↗</span></button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">C</span><span><strong>Camilla</strong><small>Cafe</small></span></a>
+      <p>Coffee, baking, and a warm place to land.</p>
+      <div class="footer-links"><a href="#menu">Menu</a><a href="#story">Story</a><a href="#visit">Visit</a></div>
+      <p class="copyright">© <span id="current-year"></span> Camilla Cafe</p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
