@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import carmilaLogo from '../../images/carmila-logo-4k.png';
 import './Header.css';
 
 const navItems = [
@@ -19,7 +20,12 @@ const Header = ({ itemCount = 0 }) => {
     <header className="site-header" id="site-header">
       <div className="container nav-wrap">
         <a className="brand" href="#home" aria-label="Camilla Cafe home">
-          <span className="brand-mark" aria-hidden="true">C</span>
+          <span className="brand-live" aria-hidden="true">
+            <img className="brand-mark" src={carmilaLogo} alt="" />
+            <span className="wasp wasp-one"></span>
+            <span className="wasp wasp-two"></span>
+            <span className="wasp wasp-three"></span>
+          </span>
           <span className="brand-name">
             <strong>Camilla</strong>
             <small>Cafe</small>

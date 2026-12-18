@@ -10,6 +10,9 @@ import bottledWater from '../images/menu/bottled-water.jpg';
 import cardamomBun from '../images/menu/cardamom-bun.jpg';
 import almondCroissant from '../images/menu/almond-croissant.jpg';
 import chocolateBrownie from '../images/menu/chocolate-brownie.jpg';
+import carmilaBreakfastPlate from '../images/menu/carmila-breakfast-plate.jpg';
+import gardenPestoPasta from '../images/menu/garden-pesto-pasta.jpg';
+import smokyChickenPanini from '../images/menu/smoky-chicken-panini.jpg';
 
 const menuImages = {
   'Campus Chicken Rice': campusChickenRice,
@@ -24,6 +27,9 @@ const menuImages = {
   'Cardamom Bun': cardamomBun,
   'Almond Croissant': almondCroissant,
   'Chocolate Brownie': chocolateBrownie,
+  'Carmila Breakfast Plate': carmilaBreakfastPlate,
+  'Garden Pesto Pasta': gardenPestoPasta,
+  'Smoky Chicken Panini': smokyChickenPanini,
 };
 
 export default menuImages;
