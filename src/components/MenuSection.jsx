@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { fetchMenu } from '../services/api.js';
+import menuFallback from '../menuFallback.js';
 import MenuCard from './MenuCard.jsx';
 import './MenuSection.css';
 
@@ -13,10 +14,11 @@ const MenuSection = ({ onAddItem }) => {
   const loadMenu = async () => {
     try {
       const data = await fetchMenu();
-      setItems(data);
-      setStatus(data.length === 0 ? 'empty' : 'ready');
+      setItems(data.length > 0 ? data : menuFallback);
+      setStatus(data.length > 0 ? 'ready' : 'fallback');
     } catch {
-      setStatus('error');
+      setItems(menuFallback);
+      setStatus('fallback');
     }
   };
 
@@ -37,7 +39,7 @@ const MenuSection = ({ onAddItem }) => {
           <h2 id="menu-title">Good choices, made warm.</h2>
         </div>
         <p className="section-subtitle">
-          Browse food, drinks, beverages, and desserts. Prices come from the cafe backend.
+          Browse food, drinks, beverages, and desserts with prices from the available menu.
         </p>
       </div>
 
@@ -66,18 +68,6 @@ const MenuSection = ({ onAddItem }) => {
         </div>
       )}
 
-      {status === 'error' && (
-        <div className="menu-state" role="alert">
-          <p className="menu-state-title">Menu is temporarily unavailable</p>
-          <p className="menu-state-text">
-            We could not load the menu right now. Please try again in a moment.
-          </p>
-          <button type="button" className="button button-secondary" onClick={loadMenu}>
-            Try again
-          </button>
-        </div>
-      )}
-
       {status === 'empty' && (
         <div className="menu-state">
           <p className="menu-state-title">No menu items yet</p>
@@ -87,7 +77,19 @@ const MenuSection = ({ onAddItem }) => {
         </div>
       )}
 
-      {status === 'ready' && filteredItems.length === 0 && (
+      {status === 'fallback' && (
+        <div className="menu-notice" role="status">
+          <p>
+            Showing the published menu. Online ordering is temporarily unavailable; please
+            confirm today's prices at the cafe.
+          </p>
+          <button type="button" className="button button-secondary" onClick={loadMenu}>
+            Refresh menu
+          </button>
+        </div>
+      )}
+
+      {(status === 'ready' || status === 'fallback') && filteredItems.length === 0 && (
         <div className="menu-state">
           <p className="menu-state-title">No items in this category</p>
           <p className="menu-state-text">
@@ -96,11 +98,11 @@ const MenuSection = ({ onAddItem }) => {
         </div>
       )}
 
-      {status === 'ready' && filteredItems.length > 0 && (
+      {(status === 'ready' || status === 'fallback') && filteredItems.length > 0 && (
         <ul className="menu-grid">
           {filteredItems.map((item) => (
             <li key={item.id}>
-              <MenuCard item={item} onAdd={onAddItem} />
+              <MenuCard item={item} onAdd={onAddItem} canOrder={status === 'ready'} />
             </li>
           ))}
         </ul>

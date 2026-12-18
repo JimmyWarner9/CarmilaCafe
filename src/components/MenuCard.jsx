@@ -1,7 +1,7 @@
 import './MenuCard.css';
 import menuImages from '../menuImages.js';
 
-const MenuCard = ({ item, onAdd }) => (
+const MenuCard = ({ item, onAdd, canOrder = true }) => (
   <article className="menu-card">
     <div className="menu-card-image">
       {menuImages[item.name] ? (
@@ -18,9 +18,11 @@ const MenuCard = ({ item, onAdd }) => (
       </div>
       <div className="menu-card-foot">
         <span className="menu-price">RM {Number(item.price).toFixed(2)}</span>
-        <button type="button" className="button button-primary button-sm" onClick={() => onAdd(item)} aria-label={`Add ${item.name} to your order`}>
-          Add <span aria-hidden="true">+</span>
-        </button>
+        {canOrder && (
+          <button type="button" className="button button-primary button-sm" onClick={() => onAdd(item)} aria-label={`Add ${item.name} to your order`}>
+            Add <span aria-hidden="true">+</span>
+          </button>
+        )}
       </div>
     </div>
   </article>

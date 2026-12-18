@@ -131,6 +131,25 @@ h3 {
   line-height: 1.6;
 }
 
+.menu-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid rgba(90, 46, 23, 0.16);
+  border-radius: var(--radius-card);
+  background: rgba(255, 253, 248, 0.72);
+}
+
+.menu-notice p {
+  margin: 0;
+  color: rgba(28, 28, 28, 0.72);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 .button {
   display: inline-flex;
   min-height: 48px;
@@ -197,5 +216,10 @@ h3 {
 
   .menu-grid {
     grid-template-columns: 1fr;
+  }
+
+  .menu-notice {
+    flex-direction: column;
+    align-items: stretch;
   }
 }
