@@ -1,9 +1,15 @@
 import './MenuCard.css';
+import menuImages from '../menuImages.js';
 
 const MenuCard = ({ item, onAdd }) => (
   <article className="menu-card">
-    <div className="menu-card-top">
-      <span className="menu-category">{item.category}</span>
+    <div className="menu-card-image">
+      {menuImages[item.name] ? (
+        <img src={menuImages[item.name]} alt={item.name} loading="lazy" />
+      ) : (
+        <span className="menu-category">{item.category}</span>
+      )}
+      <span className="menu-card-category">{item.category}</span>
     </div>
     <div className="menu-card-body">
       <div>
@@ -12,8 +18,8 @@ const MenuCard = ({ item, onAdd }) => (
       </div>
       <div className="menu-card-foot">
         <span className="menu-price">RM {Number(item.price).toFixed(2)}</span>
-        <button type="button" className="button button-primary button-sm" onClick={() => onAdd(item)}>
-          Add
+        <button type="button" className="button button-primary button-sm" onClick={() => onAdd(item)} aria-label={`Add ${item.name} to your order`}>
+          Add <span aria-hidden="true">+</span>
         </button>
       </div>
     </div>

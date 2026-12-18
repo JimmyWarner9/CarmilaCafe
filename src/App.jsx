@@ -47,10 +47,12 @@ function App() {
     setCart([]);
   };
 
+  const itemCount = cart.reduce((total, line) => total + line.quantity, 0);
+
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <Header />
+      <Header itemCount={itemCount} />
       <main id="main-content">
         <Hero />
         <MenuSection onAddItem={handleAddItem} />

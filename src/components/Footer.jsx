@@ -14,9 +14,9 @@ const Footer = () => (
       <nav className="footer-links" aria-label="Footer navigation">
         <a href="#home">Home</a>
         <a href="#menu">Menu</a>
-        <a href="#order">Order/Cart</a>
+        <a href="#order">Your order</a>
         <a href="#about">About</a>
-        <a href="#contact">Location/Contact</a>
+        <a href="#contact">Find us</a>
       </nav>
     </div>
   </footer>

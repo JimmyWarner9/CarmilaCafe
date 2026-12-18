@@ -4,12 +4,12 @@ import './Header.css';
 const navItems = [
   { label: 'Home', href: '#home' },
   { label: 'Menu', href: '#menu' },
-  { label: 'Order/Cart', href: '#order' },
+  { label: 'Your order', href: '#order' },
   { label: 'About', href: '#about' },
-  { label: 'Location/Contact', href: '#contact' },
+  { label: 'Find us', href: '#contact' },
 ];
 
-const Header = () => {
+const Header = ({ itemCount = 0 }) => {
   const [open, setOpen] = useState(false);
 
   const toggle = () => setOpen((prev) => !prev);
@@ -46,6 +46,9 @@ const Header = () => {
               {item.label}
             </a>
           ))}
+          <a className="nav-order-link" href="#order" onClick={close}>
+            Order now <span className="nav-cart-count" aria-label={`${itemCount} ${itemCount === 1 ? 'item' : 'items'} in your order`}>{itemCount}</span>
+          </a>
         </nav>
       </div>
     </header>

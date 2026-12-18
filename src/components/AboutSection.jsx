@@ -1,28 +1,23 @@
 import './AboutSection.css';
+import storyImage from '../../images/story.jpg';
 
 const AboutSection = () => (
   <section className="section-shell" id="about" aria-labelledby="about-title">
     <div className="about-grid">
-      <div className="about-visual" aria-hidden="true">
-        <div className="about-mark">
-          <span className="about-mark-letter">C</span>
-          <div className="about-ring" />
-        </div>
+      <div className="about-visual">
+        <img src={storyImage} alt="A bright, welcoming cafe counter and seating area" />
+        <span className="about-image-caption">A little space to slow down</span>
       </div>
       <div className="about-copy">
         <p className="eyebrow">About</p>
         <h2 id="about-title">Made for campus life.</h2>
         <p>
-          Camilla Cafe is a campus cafe at Politeknik Ungku Omar. It was built around
-          a simple idea: a warm place where students, lecturers, staff, and visitors
-          can pause, recharge, and share a good drink or bite.
+          Between classes, after a long shift, or on your way across campus, Camilla Cafe is here for the moments that make the day feel a little easier.
         </p>
         <p>
-          The menu is kept short and honest, with food, drinks, beverages, and
-          desserts prepared with care. Ordering is designed to be quick between
-          classes and relaxed during breaks.
+          Pick something from the menu, place your order online, then pay at the cafe counter when you arrive. Simple, warm, and made for campus life.
         </p>
-        <p className="about-signoff">— The Camilla team</p>
+        <a className="about-link" href="#menu">Find your next favourite <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>

@@ -1,110 +1,50 @@
-import { useState } from 'react';
 import './LocationContactSection.css';
 
-const LocationContactSection = () => {
-  const [formStatus, setFormStatus] = useState('idle');
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    setFormStatus('ready');
-  };
-
-  return (
+const LocationContactSection = () => (
     <section className="section-shell" id="contact" aria-labelledby="contact-title">
       <div className="contact-grid">
         <div className="contact-info">
-          <p className="eyebrow">Location/Contact</p>
-          <h2 id="contact-title">Find your table.</h2>
+          <p className="eyebrow">Come by</p>
+          <h2 id="contact-title">Your next break is close.</h2>
           <p className="contact-subtitle">
-            Camilla Cafe is inside the Politeknik Ungku Omar campus. Stop by during
-            opening hours, or send a note through the form below.
+            Find Camilla Cafe at Politeknik Ungku Omar in Ipoh. Drop in, choose something you love, and enjoy it on campus.
           </p>
 
           <ul className="contact-details">
             <li>
-              <span className="contact-icon" aria-hidden="true">📍</span>
+              <span className="contact-icon" aria-hidden="true">01</span>
               <div>
-                <strong>Location</strong>
-                <p>Camilla Cafe, Politeknik Ungku Omar, 31350 Batu Pahat, Johor, Malaysia.</p>
+                <strong>On campus</strong>
+                <p>Politeknik Ungku Omar, Ipoh, Perak, Malaysia</p>
               </div>
             </li>
             <li>
-              <span className="contact-icon" aria-hidden="true">🕒</span>
+              <span className="contact-icon" aria-hidden="true">02</span>
               <div>
-                <strong>Opening hours</strong>
-                <p>Monday to Friday: 8:00 AM – 5:00 PM. Saturday and Sunday: 9:00 AM – 4:00 PM.</p>
-              </div>
-            </li>
-            <li>
-              <span className="contact-icon" aria-hidden="true">📞</span>
-              <div>
-                <strong>Phone</strong>
-                <p>+60 7-421 0199</p>
-              </div>
-            </li>
-            <li>
-              <span className="contact-icon" aria-hidden="true">✉️</span>
-              <div>
-                <strong>Email</strong>
-                <p>hello@camillacafe.puo.edu.my</p>
+                <strong>Order ahead</strong>
+                <p>Choose your items online and pay at the cafe counter.</p>
               </div>
             </li>
           </ul>
+          <a
+            className="button button-primary directions-link"
+            href="https://www.google.com/maps/search/?api=1&query=Politeknik+Ungku+Omar+Ipoh"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Get directions <span aria-hidden="true">↗</span>
+          </a>
         </div>
-
-        <div className="contact-form-wrap">
-          <div className="form-heading">
-            <div>
-              <p className="eyebrow">Say hello</p>
-              <h3>Send us a note</h3>
-            </div>
+        <div className="contact-visual" role="img" aria-label="Coffee and pastry ready for a campus break">
+          <div className="contact-visual-card">
+            <span className="contact-visual-sun" aria-hidden="true">✳</span>
+            <p className="eyebrow">Camilla Cafe</p>
+            <p className="contact-visual-title">See you<br />over coffee.</p>
+            <a href="#menu">Browse the menu <span aria-hidden="true">→</span></a>
           </div>
-          <form className="contact-form" onSubmit={handleSubmit} noValidate>
-            <div className="contact-field">
-              <label htmlFor="contact-name">Name</label>
-              <input
-                id="contact-name"
-                name="name"
-                type="text"
-                placeholder="Your name"
-                required
-                minLength={2}
-              />
-            </div>
-            <div className="contact-field">
-              <label htmlFor="contact-email">Email</label>
-              <input
-                id="contact-email"
-                name="email"
-                type="email"
-                placeholder="you@example.com"
-                required
-              />
-            </div>
-            <div className="contact-field">
-              <label htmlFor="contact-message">Message</label>
-              <textarea
-                id="contact-message"
-                name="message"
-                rows="4"
-                placeholder="What can we help with?"
-                required
-                minLength={5}
-              />
-            </div>
-            <button type="submit" className="button button-primary contact-submit">
-              Send message
-            </button>
-            {formStatus === 'ready' && (
-              <p className="contact-status" role="status" aria-live="polite">
-                Message ready to send. This form does not send data in this version.
-              </p>
-            )}
-          </form>
         </div>
       </div>
     </section>
-  );
-};
+);
 
 export default LocationContactSection;
