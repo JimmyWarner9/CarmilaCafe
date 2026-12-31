@@ -53,15 +53,14 @@ const MenuSection = ({ onAddItem }) => {
         </p>
       </div>
 
-      <div className="menu-tabs" role="tablist" aria-label="Filter menu by category">
+      <div className="menu-tabs" role="group" aria-label="Filter menu by category">
         {categories.map((category) => {
           const isActive = activeCategory === category;
           return (
             <button
               key={category}
               type="button"
-              role="tab"
-              aria-selected={isActive}
+              aria-pressed={isActive}
               className={`menu-tab${isActive ? ' is-active' : ''}`}
               onClick={() => setActiveCategory(category)}
             >
@@ -70,6 +69,12 @@ const MenuSection = ({ onAddItem }) => {
           );
         })}
       </div>
+
+      <p className="sr-only" role="status" aria-atomic="true">
+        {status !== 'loading' && (
+          <>{activeCategory}: {filteredItems.length} {filteredItems.length === 1 ? 'item' : 'items'}</>
+        )}
+      </p>
 
       {status === 'loading' && (
         <div className="menu-state" role="status" aria-live="polite">
