@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { fetchMenu } from '../services/api.js';
 import menuFallback from '../menuFallback.js';
 import MenuCard from './MenuCard.jsx';
@@ -11,19 +11,29 @@ const MenuSection = ({ onAddItem }) => {
   const [activeCategory, setActiveCategory] = useState('All');
   const [status, setStatus] = useState('loading');
 
+  const request = useRef(0);
+  const [refreshing, setRefreshing] = useState(false);
+
   const loadMenu = async () => {
+    const id = ++request.current;
+    setRefreshing(true);
     try {
       const data = await fetchMenu();
+      if (request.current !== id) return;
       setItems(data.length > 0 ? data : menuFallback);
       setStatus(data.length > 0 ? 'ready' : 'fallback');
     } catch {
+      if (request.current !== id) return;
       setItems(menuFallback);
       setStatus('fallback');
+    } finally {
+      if (request.current === id) setRefreshing(false);
     }
   };
 
   useEffect(() => {
     loadMenu();
+    return () => { request.current += 1; };
   }, []);
 
   const filteredItems =
@@ -83,8 +93,8 @@ const MenuSection = ({ onAddItem }) => {
             Showing the published menu. Online ordering is temporarily unavailable; please
             confirm today's prices at the cafe.
           </p>
-          <button type="button" className="button button-secondary" onClick={loadMenu}>
-            Refresh menu
+          <button type="button" className="button button-secondary" onClick={loadMenu} disabled={refreshing}>
+            {refreshing ? 'Refreshing…' : 'Refresh menu'}
           </button>
         </div>
       )}
