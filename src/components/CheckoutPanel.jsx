@@ -20,7 +20,11 @@ const CheckoutPanel = ({
     0,
   );
 
+  const overLimit = cart.find(line => line.quantity > 99);
   const canSubmit =
+    !overLimit &&
+    customerName.trim().length <= 120 &&
+    customerContact.trim().length <= 120 &&
     cart.length > 0 &&
     customerName.trim().length > 0 &&
     customerContact.trim().length > 0 &&
@@ -100,7 +104,7 @@ const CheckoutPanel = ({
             onChange={(event) => onNameChange(event.target.value)}
             placeholder="Your name"
             required
-            minLength={2}
+            maxLength={120}
           />
         </div>
         <div className="checkout-field">
@@ -112,7 +116,7 @@ const CheckoutPanel = ({
             onChange={(event) => onContactChange(event.target.value)}
             placeholder="Phone or student ID"
             required
-            minLength={2}
+            maxLength={120}
           />
         </div>
 
@@ -148,6 +152,12 @@ const CheckoutPanel = ({
             Payment happens at the Camilla Cafe counter. No online payment is collected.
           </p>
         </div>
+
+        {overLimit && (
+          <p className="checkout-error" role="alert">
+            Reduce {menuById[overLimit.id].name} to 99 or fewer before submitting.
+          </p>
+        )}
 
         {submitError && (
           <p className="checkout-error" role="alert">
