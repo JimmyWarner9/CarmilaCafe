@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import carmilaLogo from '../../images/carmila-logo-4k.png';
 import './Header.css';
 
@@ -13,13 +13,32 @@ const navItems = [
 const Header = ({ itemCount = 0 }) => {
   const [open, setOpen] = useState(false);
 
+  const toggleRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const mobile = window.matchMedia('(max-width: 760px)');
+    const onResize = () => { if (!mobile.matches) setOpen(false); };
+    const onKey = (event) => {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      setOpen(false);
+      toggleRef.current?.focus();
+    };
+    mobile.addEventListener('change', onResize);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      mobile.removeEventListener('change', onResize);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
   const toggle = () => setOpen((prev) => !prev);
   const close = () => setOpen(false);
 
   return (
     <header className="site-header" id="site-header">
       <div className="container nav-wrap">
-        <a className="brand" href="#home" aria-label="Camilla Cafe home">
+        <a className="brand" onClick={close} href="#home" aria-label="Camilla Cafe home">
           <span className="brand-live" aria-hidden="true">
             <img className="brand-mark" src={carmilaLogo} alt="" />
             <span className="wasp wasp-one"></span>
@@ -34,6 +53,7 @@ const Header = ({ itemCount = 0 }) => {
         <button
           type="button"
           className="menu-toggle"
+          ref={toggleRef}
           aria-expanded={open}
           aria-controls="primary-navigation"
           onClick={toggle}
