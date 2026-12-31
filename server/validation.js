@@ -61,6 +61,7 @@ export function validateOrderBody(body) {
     };
   }
 
+  const seen = new Set();
   for (let i = 0; i < items.length; i++) {
     const item = items[i];
     if (!item || typeof item !== 'object') {
@@ -77,6 +78,14 @@ export function validateOrderBody(body) {
         details: { field: 'items', index: i },
       };
     }
+    if (seen.has(item.itemId)) {
+      return {
+        valid: false,
+        error: 'Combine quantities for the same menu item into one line.',
+        details: { field: 'items', index: i },
+      };
+    }
+    seen.add(item.itemId);
     if (typeof item.quantity !== 'number' || !Number.isInteger(item.quantity) || item.quantity <= 0) {
       return {
         valid: false,
