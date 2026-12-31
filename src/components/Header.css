@@ -193,11 +193,16 @@
     padding: 12px 20px 18px;
     background: rgba(17, 42, 21, 0.98);
     border-bottom: 1px solid rgba(255, 253, 248, 0.12);
+    max-height: calc(100vh - 76px);
+    max-height: calc(100dvh - 76px);
+    overflow-y: auto;
+    visibility: hidden;
     transform: translateY(-130%);
     transition: transform 0.25s ease;
   }
 
   .primary-nav[data-open='true'] {
+    visibility: visible;
     transform: translateY(0);
   }
 
