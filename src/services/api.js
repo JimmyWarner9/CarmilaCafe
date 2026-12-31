@@ -12,7 +12,20 @@ export async function fetchMenu(category = null) {
   }
 
   const data = await response.json();
-  return data.items;
+  const items = data?.items;
+  if (!Array.isArray(items)) throw new Error('Invalid menu response.');
+  const ids = new Set();
+  for (const item of items) {
+    if (!Number.isSafeInteger(item?.id) || item.id <= 0 || ids.has(item.id) ||
+        typeof item.name !== 'string' || !item.name.trim() ||
+        typeof item.category !== 'string' ||
+        (item.description != null && typeof item.description !== 'string') ||
+        !Number.isFinite(item.price) || item.price < 0 || item.is_active === false) {
+      throw new Error('Invalid menu item.');
+    }
+    ids.add(item.id);
+  }
+  return items;
 }
 
 export async function submitOrder(payload) {
