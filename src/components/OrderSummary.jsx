@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { fetchMenu, submitOrder } from '../services/api.js';
+import { useState } from 'react';
+import { submitOrder } from '../services/api.js';
 import CheckoutPanel from './CheckoutPanel.jsx';
 import './OrderSummary.css';
 
@@ -10,28 +10,11 @@ const OrderSummary = ({
   onRemove,
   onResetCart,
 }) => {
-  const [menuById, setMenuById] = useState({});
+  const menuById = Object.fromEntries(cart.map(line => [line.id, line]));
   const [customerName, setCustomerName] = useState('');
   const [customerContact, setCustomerContact] = useState('');
   const [submitError, setSubmitError] = useState('');
   const [submitStatus, setSubmitStatus] = useState('idle');
-
-  useEffect(() => {
-    let active = true;
-    fetchMenu()
-      .then((items) => {
-        if (!active) return;
-        const map = {};
-        for (const item of items) {
-          map[item.id] = item;
-        }
-        setMenuById(map);
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-    };
-  }, []);
 
   const lineTotal = (item) => Number(item.price) * item.quantity;
 
@@ -78,8 +61,7 @@ const OrderSummary = ({
           ) : (
             <ul className="order-lines">
               {cart.map((line) => {
-                const item = menuById[line.id];
-                if (!item) return null;
+                const item = line;
                 return (
                   <li className="order-line" key={line.id}>
                     <div className="order-line-main">
