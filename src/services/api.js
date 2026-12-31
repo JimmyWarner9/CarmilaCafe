@@ -16,17 +16,25 @@ export async function fetchMenu(category = null) {
 }
 
 export async function submitOrder(payload) {
-  const response = await fetch(`${API_BASE}/orders`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
-
-  const data = await response.json();
-
-  if (!response.ok) {
-    throw new Error(data.error || data.message || 'Order could not be submitted.');
+  const unknown = 'Order not confirmed. Check with the cafe before submitting again.';
+  let response;
+  let data;
+  try {
+    response = await fetch(`${API_BASE}/orders`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    data = await response.json();
+  } catch {
+    throw new Error(unknown);
   }
 
+  if (!response.ok) {
+    throw new Error(data?.error || data?.message || unknown);
+  }
+  if (typeof data?.orderNumber !== 'string' || !data.orderNumber.trim()) {
+    throw new Error(unknown);
+  }
   return data;
 }
