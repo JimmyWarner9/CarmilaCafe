@@ -19,7 +19,7 @@ function App() {
           line.id === item.id ? { ...line, quantity: line.quantity + 1 } : line,
         );
       }
-      return [...prev, { id: item.id, quantity: 1 }];
+      return [...prev, { id: item.id, name: item.name, price: item.price, quantity: 1 }];
     });
   };
 
