@@ -13,7 +13,6 @@ const CheckoutPanel = ({
   onSubmit,
   onReset,
 }) => {
-  const [confirmed, setConfirmed] = useState(false);
   const [confirmation, setConfirmation] = useState(null);
 
   const subtotal = cart.reduce(
@@ -42,14 +41,18 @@ const CheckoutPanel = ({
         customerContact: customerContact.trim(),
         items,
       });
-      setConfirmation(result);
-      setConfirmed(true);
+      setConfirmation({ ...result, subtotal: result.subtotal ?? subtotal });
     } catch {
       // Error is already surfaced by the parent via submitError.
     }
   };
 
-  if (confirmed && confirmation) {
+  const startNewOrder = () => {
+    setConfirmation(null);
+    onReset();
+  };
+
+  if (confirmation) {
     return (
       <div className="checkout-card checkout-card-success" role="status" aria-live="polite">
         <div className="checkout-success-icon" aria-hidden="true">
@@ -60,7 +63,7 @@ const CheckoutPanel = ({
           Order number: <strong>{confirmation.orderNumber}</strong>
         </p>
         <p className="checkout-total">
-          Total: RM {Number(confirmation.subtotal ?? subtotal).toFixed(2)}
+          Total: RM {Number(confirmation.subtotal).toFixed(2)}
         </p>
         <p className="checkout-instruction">
           Please pay at the Camilla Cafe counter.
@@ -69,11 +72,11 @@ const CheckoutPanel = ({
           Status: {confirmation.status || 'received'}
         </p>
         <div className="checkout-actions">
-          <button type="button" className="button button-primary" onClick={onReset}>
+          <button type="button" className="button button-primary" onClick={startNewOrder}>
             Start a new order
           </button>
-          <a className="button button-secondary" href="#menu">
-            Back to menu
+          <a className="button button-secondary" href="#menu" onClick={startNewOrder}>
+            Start a new order from the menu
           </a>
         </div>
       </div>
