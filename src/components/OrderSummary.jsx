@@ -5,6 +5,9 @@ import './OrderSummary.css';
 
 const OrderSummary = ({
   cart,
+  locked,
+  submitStatus,
+  setSubmitStatus,
   onIncrease,
   onDecrease,
   onRemove,
@@ -14,7 +17,6 @@ const OrderSummary = ({
   const [customerName, setCustomerName] = useState('');
   const [customerContact, setCustomerContact] = useState('');
   const [submitError, setSubmitError] = useState('');
-  const [submitStatus, setSubmitStatus] = useState('idle');
 
   const lineTotal = (item) => Number(item.price) * item.quantity;
 
@@ -77,6 +79,7 @@ const OrderSummary = ({
                     </div>
                     <div className="order-line-controls">
                       <button
+                        disabled={locked}
                         type="button"
                         className="qty-button"
                         onClick={() => onDecrease(line.id)}
@@ -88,6 +91,7 @@ const OrderSummary = ({
                         {line.quantity}
                       </span>
                       <button
+                        disabled={locked}
                         type="button"
                         className="qty-button"
                         onClick={() => onIncrease(line.id)}
@@ -96,6 +100,7 @@ const OrderSummary = ({
                         +
                       </button>
                       <button
+                        disabled={locked}
                         type="button"
                         className="remove-button"
                         onClick={() => onRemove(line.id)}
