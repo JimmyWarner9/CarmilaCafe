@@ -1,4 +1,16 @@
-# Build Status
+# Build status
+
+## Current implementation
+
+The menu and pickup order APIs are implemented in both [Express](server/routes/) and [Vercel handlers](api/). The React client uses relative API URLs. See the [API guide](docs/api.md) for verification steps.
+
+Local checks for v0.1.0 used an isolated MySQL instance with 15 seeded items. Health, menu retrieval, invalid order rejection and successful checkout passed through Vite and Express. The serverless menu and order handlers also ran directly against the isolated instance. Each successful API path returned a distinct order number matching a committed row, subtotal and quantity.
+
+The deployed homepage was checked at desktop and phone widths. Production database writes and live checkout were deliberately excluded.
+
+## Historical checkpoint after Work Card 02
+
+The remaining notes describe an earlier snapshot, before the menu and ordering work. They are retained as build history.
 
 ## Current phase
 
@@ -92,7 +104,3 @@ None.
 - `npm run build` passes.
 - Local `.env` is Git-ignored.
 - No `/api/menu` or `/api/orders` implementation was added.
-
-## Next instruction for AI
-
-Read `build-status.md`, `build-blueprint.md`, and `work-cards/03-menu-api.md`. Implement only Work Card 03. Stop after verification and update `build-status.md`.
