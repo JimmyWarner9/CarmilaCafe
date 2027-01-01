@@ -15,6 +15,9 @@ test('do not retry an ambiguous submission', async t => {
   for (const respond of [
     async () => Response.json({}),
     async () => Response.json({ orderNumber: ' ' }),
+    async () => Response.json({ error: 'Please try again.' }, { status: 500 }),
+    async () => Response.json({ message: 'Gateway timeout' }, { status: 504 }),
+    async () => Response.json({ error: 'Request timeout' }, { status: 408 }),
     async () => new Response('Gateway error', { status: 502 }),
     async () => { throw new TypeError('Connection lost'); },
   ]) {
