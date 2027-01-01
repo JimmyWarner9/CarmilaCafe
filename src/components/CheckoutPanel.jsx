@@ -98,6 +98,7 @@ const CheckoutPanel = ({
         <div className="checkout-field">
           <label htmlFor="customer-name">Name</label>
           <input
+            disabled={submitStatus === 'submitting'}
             id="customer-name"
             type="text"
             value={customerName}
@@ -110,6 +111,7 @@ const CheckoutPanel = ({
         <div className="checkout-field">
           <label htmlFor="customer-contact">Contact</label>
           <input
+            disabled={submitStatus === 'submitting'}
             id="customer-contact"
             type="text"
             value={customerContact}
