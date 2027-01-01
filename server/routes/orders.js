@@ -88,7 +88,7 @@ export function createOrdersRouter(getPool) {
       }
     } catch {
       return response.status(500).json({
-        error: 'Order could not be processed. Please try again.',
+        error: 'Order not confirmed. Check with the cafe before submitting again.',
       });
     }
   });
