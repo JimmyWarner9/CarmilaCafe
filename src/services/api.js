@@ -43,6 +43,8 @@ export async function submitOrder(payload) {
     throw new Error(unknown);
   }
 
+  // A timeout or server failure may happen after the order was saved.
+  if (response.status === 408 || response.status >= 500) throw new Error(unknown);
   if (!response.ok) {
     throw new Error(data?.error || data?.message || unknown);
   }
