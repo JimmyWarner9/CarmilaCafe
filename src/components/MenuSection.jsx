@@ -6,7 +6,7 @@ import './MenuSection.css';
 
 const categories = ['All', 'Food', 'Drinks', 'Beverages', 'Desserts'];
 
-const MenuSection = ({ onAddItem }) => {
+const MenuSection = ({ onAddItem, locked = false }) => {
   const [items, setItems] = useState([]);
   const [activeCategory, setActiveCategory] = useState('All');
   const [status, setStatus] = useState('loading');
@@ -117,7 +117,7 @@ const MenuSection = ({ onAddItem }) => {
         <ul className="menu-grid">
           {filteredItems.map((item) => (
             <li key={item.id}>
-              <MenuCard item={item} onAdd={onAddItem} canOrder={status === 'ready'} />
+              <MenuCard item={item} onAdd={onAddItem} canOrder={status === 'ready' && !locked} />
             </li>
           ))}
         </ul>

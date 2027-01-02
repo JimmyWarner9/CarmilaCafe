@@ -9,6 +9,8 @@ import LocationContactSection from './components/LocationContactSection.jsx';
 import Footer from './components/Footer.jsx';
 
 function App() {
+  const [submitStatus, setSubmitStatus] = useState('idle');
+  const locked = submitStatus === 'submitting' || submitStatus === 'success';
   const [cart, setCart] = useState([]);
 
   const handleAddItem = (item) => {
@@ -55,8 +57,11 @@ function App() {
       <Header itemCount={itemCount} />
       <main id="main-content">
         <Hero />
-        <MenuSection onAddItem={handleAddItem} />
+        <MenuSection onAddItem={handleAddItem} locked={locked} />
         <OrderSummary
+          submitStatus={submitStatus}
+          setSubmitStatus={setSubmitStatus}
+          locked={locked}
           cart={cart}
           onIncrease={handleIncrease}
           onDecrease={handleDecrease}
